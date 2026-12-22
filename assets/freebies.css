@@ -305,10 +305,11 @@ button, input { font-family: inherit; }
 .card-featured {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, #FFF8E6 0%, #FFFDF6 38%, #ffffff 100%);
-  border: 2px solid #D4A017;
-  box-shadow: 0 0 0 1px rgba(234, 179, 8, .28), 0 16px 36px rgba(212, 160, 23, .18);
-  padding-top: 24px;
+  background: linear-gradient(155deg, #0B1736 0%, #11224B 55%, #0D1B3E 100%);
+  border: 1px solid rgba(212, 175, 106, 0.45);
+  box-shadow: 0 18px 40px rgba(11, 23, 54, 0.22);
+  padding-top: 22px;
+  color: #F3F6FC;
 }
 
 .card-featured:before {
@@ -317,13 +318,29 @@ button, input { font-family: inherit; }
   top: 0;
   left: 0;
   right: 0;
-  height: 6px;
-  background: linear-gradient(90deg, #B8860B, #D4A017, #EAB308, #F5C542);
+  height: 2px;
+  background: linear-gradient(90deg, rgba(201,164,92,0.15), #D6B572, rgba(201,164,92,0.15));
 }
 
 .card-featured.highlight {
-  border-color: #D4A017;
-  box-shadow: 0 0 0 3px rgba(234, 179, 8, .32), 0 16px 36px rgba(212, 160, 23, .22);
+  border-color: rgba(214, 181, 114, 0.7);
+  box-shadow: 0 0 0 3px rgba(214, 181, 114, 0.22), 0 18px 40px rgba(11, 23, 54, 0.22);
+}
+
+.card.card-featured h3 {
+  color: #FFFFFF;
+}
+
+.card.card-featured .benefit {
+  color: rgba(236, 241, 252, 0.86);
+}
+
+.card.card-featured .needs {
+  color: rgba(215, 224, 242, 0.78);
+}
+
+.card.card-featured .needs b {
+  color: #FFFFFF;
 }
 
 .tag {
@@ -340,44 +357,67 @@ button, input { font-family: inherit; }
 
 .tag-gold {
   max-width: 100%;
-  background: linear-gradient(90deg, #D4A017, #EAB308);
-  color: #0B1736;
+  background: rgba(214, 181, 114, 0.14);
+  border: 1px solid rgba(214, 181, 114, 0.45);
+  color: #E8CE96;
   letter-spacing: .06em;
-  box-shadow: 0 4px 12px rgba(212, 160, 23, .22);
+  box-shadow: none;
 }
 
 .card-callout {
   margin-top: 12px;
   padding: 12px 14px;
   border-radius: 12px;
-  background: #FFF4D0;
-  border: 1px solid #EAB308;
-  color: #0B1736;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(214, 181, 114, 0.22);
+  border-left: 3px solid #CFA963;
+  color: #F3F6FC;
   font-size: 13.5px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.5;
 }
 
+.card-callout-lead {
+  color: #E8CE96;
+  font-weight: 700;
+}
+
 .btn-gold {
-  background: linear-gradient(180deg, #F5C542, #D4A017);
+  background: linear-gradient(180deg, #DEC082 0%, #C29B52 100%);
   color: #0B1736;
-  border: 1px solid #B8860B;
-  box-shadow: 0 6px 16px rgba(212, 160, 23, .28);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 18px rgba(11, 23, 54, 0.18);
 }
 
 .btn-gold:hover,
 .btn-gold:focus-visible {
-  background: linear-gradient(180deg, #F8D56A, #E0B01A);
+  background: linear-gradient(180deg, #E4C992 0%, #C9A45C 100%);
   color: #0B1736;
 }
 
+.card-featured .btn-light {
+  background: rgba(255, 255, 255, 0.08);
+  color: #F4F7FC;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.card-featured .btn-light:hover,
+.card-featured .btn-light:focus-visible {
+  background: rgba(255, 255, 255, 0.15);
+  color: #F4F7FC;
+}
+
 .card-featured .preview-toggle {
-  color: #8A5A00;
+  color: #E8CE96;
 }
 
 .card-featured .preview {
-  background: #FFF9EC;
-  border-color: #E8D39A;
+  background: #071024;
+  border-color: rgba(214, 181, 114, 0.22);
+}
+
+.card-featured .preview pre {
+  color: #E6ECF8;
 }
 
 .card h3 {

@@ -89,6 +89,14 @@
     return item.featured === true || item.tier === "pro";
   }
 
+  function renderCallout(text) {
+    var lead = "Requires Codex · Higher token usage:";
+    if (String(text).indexOf(lead) === 0) {
+      return '<p class="card-callout"><span class="card-callout-lead">' + lead + "</span>" + String(text).slice(lead.length) + "</p>";
+    }
+    return '<p class="card-callout">' + text + "</p>";
+  }
+
   function isProItem(item) {
     return isFeatured(item) || String(item.badge || "").indexOf("Pro Prompt") === 0;
   }
@@ -127,7 +135,7 @@
           "<h3>" + item.title + "</h3>" +
           '<p class="benefit">' + item.benefit + "</p>" +
           '<p class="needs"><b>What you need:</b> ' + item.needs + "</p>" +
-          (item.callout ? '<p class="card-callout">' + item.callout + "</p>" : "") +
+          (item.callout ? renderCallout(item.callout) : "") +
           '<div class="card-actions">' + actions + "</div>" +
           '<button class="preview-toggle" type="button" data-preview="' + item.id + '">Show live preview</button>' +
           '<div class="preview" id="preview-' + item.id + '"><pre>Loading preview...</pre></div>' +
