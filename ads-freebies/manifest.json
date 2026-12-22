@@ -54,7 +54,7 @@
       "title": "Pro Codex Amazon Ads Orchestrator",
       "benefit": "Run a multi-agent Amazon Ads workflow in OpenAI Codex that waits for your real export files, then builds a local dashboard from that snapshot.",
       "needs": "OpenAI Codex (required) plus your exported Amazon Ads CSV or Excel files",
-      "callout": "Requires Codex: Run this prompt in OpenAI Codex (local coding agent with terminal and file access), not a standard web chat window.",
+      "callout": "Requires Codex · Higher token usage: Run this prompt in OpenAI Codex (local coding agent with terminal and file access), not a standard web chat. Because it runs multiple agents, reference diaries, and a 3-judge benchmark loop with up to 8 review rounds, it may consume more tokens than usual.",
       "path": "./prompts/pro-codex-amazon-ads-orchestrator.txt",
       "githubPath": "ads-freebies/prompts/pro-codex-amazon-ads-orchestrator.txt"
     }
