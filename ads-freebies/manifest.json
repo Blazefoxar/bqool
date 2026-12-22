@@ -50,8 +50,8 @@
       "type": "prompt",
       "badge": "Pro Prompt · Codex / Claude Code",
       "title": "Pro Codex Amazon Ads Orchestrator",
-      "benefit": "Run a multi-agent Amazon Ads workflow in Codex or Claude Code with policy checks, audit loops, and a one-time local setup before any live automation.",
-      "needs": "Codex, Claude Code, or another coding agent, plus Amazon Ads exports or official docs as the task requires",
+      "benefit": "Run a multi-agent Amazon Ads workflow in Codex or Claude Code that waits for your real export files, then builds a local dashboard from that snapshot.",
+      "needs": "Codex, Claude Code, or another coding agent, plus Amazon Ads CSV or Excel exports placed in /workspace/data/",
       "path": "./prompts/pro-codex-amazon-ads-orchestrator.txt",
       "githubPath": "ads-freebies/prompts/pro-codex-amazon-ads-orchestrator.txt"
     }

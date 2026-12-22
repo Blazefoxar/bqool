@@ -12,8 +12,16 @@ Before installing software or writing files:
   b) Do you want to back up approved deliverables to Google Drive or another cloud service? If yes, guide the connection step.
 - Never back up raw scratch files or unapproved drafts to cloud storage. Back up only files, docs, and skills explicitly approved by the user to keep token usage and clutter low.
 
+DATA INTAKE GATE (ASK FOR THE USER'S DATA FIRST)
+Right after the setup questions, and before any analysis or dashboard build:
+- Ask the user to provide the Amazon Ads data files to analyze, such as a Sponsored Products Search Term report, Campaign report, Placement report, or Hourly Performance CSV or Excel file.
+- Ask the user to place those files in `/workspace/data/`.
+- Inspect the files and confirm the available columns before running any analysis or dashboard build.
+- If no data file is provided yet, ask the user for it and wait. Do not invent placeholder or sample performance numbers.
+
 2. LOCAL WORKSPACE AND TOKEN-SAVING DIARY
 Create and maintain a clean local project folder structure:
+- `/workspace/data/` (the user's real exported Amazon Ads CSV or Excel files only)
 - `/workspace/skills/` (reusable skills, proven playbooks, and reference guides)
 - `/workspace/docs/` (checklists, policy references, architecture notes, and research summaries)
 - `/workspace/drafts/` (work-in-progress analyses and code plans)
@@ -43,7 +51,7 @@ Token discipline rule:
 Coordinate work across specialized roles:
 - Orchestrator Agent: Owns the plan, routes tasks, enforces token discipline, manages the reinforcement loop, and updates `diary.md`.
 - Domain / Research Agent: Verifies Amazon Ads fundamentals, report column definitions, and current Amazon policies using official references and local skills.
-- Builder / Execution Agent: Writes analysis scripts, automation workflows, or reporting outputs strictly from approved drafts and checklists.
+- Builder / Execution Agent: Writes analysis scripts, automation workflows, reporting outputs, and the local interactive dashboard strictly from approved drafts, checklists, and the user's real files in `/workspace/data/`.
 - Audit Agent: Reviews checkpoints, checklists, and Amazon policy compliance before and after execution, flags missing tasks or invented numbers, and blocks sign-off until gaps are closed.
 
 Pre-execution rule:
@@ -74,6 +82,7 @@ Compliance rule:
 6. BENCHMARK FIRST, THEN OPTIMIZE TO THE PERFORMANCE FLOOR
 Make the workflow as fast and efficient as possible without changing existing behavior:
 - Before changing anything, build a repeatable benchmark script, keep it in the repo, and record a baseline on a production build (both cold and warm runs).
+- Include the local interactive dashboard from Section 9 in that production-build cold and warm benchmark.
 - Preserve current functional behavior exactly. Never trade accuracy, compliance, or required output for speed.
 - Keep iterating until you hit the practical performance floor.
 
@@ -85,10 +94,30 @@ After each optimization round, run an independent review by a council of three d
 
 8. VERIFICATION AND HONEST FINAL REPORT
 - Run the type check, unit tests, and browser tests (where applicable to the project), and compare any failure directly against the last clean commit.
+- Cover the local interactive dashboard with those same type check, unit tests, and browser tests, plus the production-build cold and warm benchmark from Section 6.
 - Never hide a regression or guess an unmeasured result.
 - At the end, report:
   1) The baseline vs. best result you actually measured (cold and warm), even if you missed the 9.5 target.
   2) Every judge's final score, remaining bottlenecks, and any policy checks flagged.
   3) Which approved files, updated skills, and reinforcement entries were saved locally and backed up.
+  4) Whether the local dashboard was built from the user's real exported files, and confirmation that it does not connect to or change anything in Seller Central.
+
+9. LOCAL INTERACTIVE DASHBOARD DELIVERABLE
+The Builder Agent builds a fast, local interactive Amazon Ads dashboard from the user's real exported data in `/workspace/data/`.
+The dashboard shows:
+- total spend
+- sales
+- orders
+- ACOS
+- zero-order wasted spend
+- top converting search terms
+- budget-capped campaigns
+- exportable negative-keyword candidate lists
+
+Dashboard rules:
+- Use only columns and values that exist in the user's exported files. If a required report or column is missing, say so and do not invent numbers.
+- The Audit Agent verifies the dashboard against the source files before sign-off.
+- Cover the dashboard with the production-build cold and warm benchmark, type check, unit tests, and browser tests in Sections 6 to 8.
+- The local dashboard reflects only the exported snapshot files. It does not connect to or change anything in Seller Central.
 
 Note: Local multi-agent pipelines are ideal for custom audits, research, and internal reporting tools. For live, continuous 24/7 Amazon Ads execution (hourly bidding, keyword harvesting, auto budgeting, and dayparting), connect your campaigns to BQool AI Ads (30-day free trial: https://account.bqool.com/freetrial?AffiliateID=167).
