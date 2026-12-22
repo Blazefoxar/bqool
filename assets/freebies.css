@@ -130,6 +130,26 @@ button, input { font-family: inherit; }
 }
 .btn[disabled] { opacity: .55; cursor: wait; }
 
+.btn-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.copy-icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  display: block;
+  pointer-events: none;
+}
+
+.copy-label { pointer-events: none; }
+
+.btn-copy.is-copied .copy-icon {
+  color: inherit;
+}
+
 .wrap {
   width: min(1120px, calc(100% - 32px));
   margin: 0 auto;
@@ -416,6 +436,29 @@ button, input { font-family: inherit; }
   border-color: rgba(214, 181, 114, 0.22);
 }
 
+.card-featured .preview-bar {
+  background: linear-gradient(180deg, #071024 72%, rgba(7, 16, 36, 0));
+}
+
+.card-featured .preview-copy {
+  background: rgba(255, 255, 255, 0.08);
+  color: #F4F7FC;
+  border-color: rgba(214, 181, 114, 0.42);
+  box-shadow: none;
+}
+
+.card-featured .preview-copy:hover,
+.card-featured .preview-copy:focus-visible {
+  background: rgba(214, 181, 114, 0.16);
+  border-color: rgba(214, 181, 114, 0.7);
+  color: #E8CE96;
+}
+
+.card-featured .preview-copy.is-copied {
+  border-color: rgba(214, 181, 114, 0.7);
+  color: #E8CE96;
+}
+
 .card-featured .preview pre {
   color: #E6ECF8;
 }
@@ -457,16 +500,52 @@ button, input { font-family: inherit; }
 
 .preview {
   display: none;
+  position: relative;
   margin-top: 12px;
   background: var(--mist);
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 14px;
+  padding: 0;
   max-height: 360px;
   overflow: auto;
 }
 
 .preview.open { display: block; }
+
+.preview-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 10px 6px;
+  background: linear-gradient(180deg, var(--mist) 72%, rgba(244, 248, 255, 0));
+}
+
+.preview-copy {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--navy);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(11, 23, 54, 0.06);
+}
+
+.preview-copy:hover,
+.preview-copy:focus-visible {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.preview-copy.is-copied {
+  border-color: rgba(15, 123, 76, 0.35);
+  color: var(--ok);
+}
 
 .preview pre {
   white-space: pre-wrap;
@@ -475,6 +554,7 @@ button, input { font-family: inherit; }
   font-size: 12.5px;
   line-height: 1.5;
   color: var(--navy);
+  padding: 4px 14px 14px;
 }
 
 .status {
