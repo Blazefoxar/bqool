@@ -44,6 +44,16 @@
       "needs": "Exported Amazon Ads Campaign report or Hourly Performance report (CSV or Excel)",
       "path": "./prompts/budget-dayparting-check.txt",
       "githubPath": "ads-freebies/prompts/budget-dayparting-check.txt"
+    },
+    {
+      "id": "pro-codex-amazon-ads-orchestrator",
+      "type": "prompt",
+      "badge": "Pro Prompt · Codex / Claude Code",
+      "title": "Pro Codex Amazon Ads Orchestrator",
+      "benefit": "Run a multi-agent Amazon Ads workflow in Codex or Claude Code with policy checks, audit loops, and a one-time local setup before any live automation.",
+      "needs": "Codex, Claude Code, or another coding agent, plus Amazon Ads exports or official docs as the task requires",
+      "path": "./prompts/pro-codex-amazon-ads-orchestrator.txt",
+      "githubPath": "ads-freebies/prompts/pro-codex-amazon-ads-orchestrator.txt"
     }
   ]
 }

@@ -60,17 +60,38 @@
           <button class="pill active" type="button" data-filter="all">All</button>
           <button class="pill" type="button" data-filter="skill">AI Skills (ZIP)</button>
           <button class="pill" type="button" data-filter="prompt">Prompts</button>
+          <button class="pill" type="button" data-filter="pro">Pro / Agents</button>
         </div>
         <input class="search" id="search" type="search" placeholder="Search freebies" aria-label="Search freebies">
       </div>
       <div class="cards" id="cards"><p class="status">Loading freebies from GitHub...</p></div>
 
-      <section class="cta">
-        <div class="eyebrow">When spreadsheets stop being enough</div>
-        <h2>Manual prompts help once. Daily ads work needs a live system.</h2>
-        <p>Manual prompts are great for one-time checks on exported CSVs. When you want this running automatically every day on your live Amazon data, try BQool. AI Ads can keep bidding, harvesting, budgets, and dayparting moving without another spreadsheet upload.</p>
+      <section class="cta" id="cta">
+        <div class="eyebrow">FOR SERIOUS SELLERS AND GROWING OPERATIONS</div>
+        <h2>Prompts are great for audits. Live accounts need 24/7 guardrails.</h2>
+        <p class="cta-lead">Even a well-built multi-agent prompt setup has hard operational limits once your catalog and ad spend grow.</p>
+        <div class="compare">
+          <article class="compare-col">
+            <h3>DIY AI Prompts &amp; Local Agents</h3>
+            <ul>
+              <li><b>Manual triggers &amp; static CSVs:</b> Only runs when someone exports a report and kicks off a session; blind to 3 AM spend spikes.</li>
+              <li><b>Ongoing token burn &amp; maintenance:</b> Large search term files and multi-agent loops consume API tokens and break when Amazon changes report columns.</li>
+              <li><b>No live bid guardrails:</b> General LLMs do not enforce live Seller Central bid caps or ACOS targets; one bad bulk upload can burn a week's budget.</li>
+              <li><b>Ad-hoc data handling:</b> Pasting raw campaign financials into scattered chats creates team security and version-control risk.</li>
+            </ul>
+          </article>
+          <article class="compare-col featured">
+            <h3>BQool AI Ads (24/7 Managed Automation)</h3>
+            <ul>
+              <li><b>Always-on execution, zero manual triggers:</b> Downloads live ad data hourly with a 60 to 90 day lookback, updating bids, harvesting keywords, shifting budgets, and running dayparting automatically.</li>
+              <li><b>Zero token consumption:</b> Flat, predictable plans from $99/month ($89/month billed annually) after a 30-day free trial (no credit card required), with no prompt upkeep or token bills.</li>
+              <li><b>Built-in guardrails and AI controls:</b> You define ACOS targets and campaign boundaries; the AI operates strictly inside your controls.</li>
+              <li><b>Built for serious scale and security:</b> Official Amazon connection across 9 marketplaces (US, CA, MX, JP, DE, ES, FR, IT, UK) with unlimited Amazon Seller Accounts.</li>
+            </ul>
+          </article>
+        </div>
         <div class="row">
-          <a class="btn btn-primary" id="trial-link-cta" href="https://account.bqool.com/freetrial?AffiliateID=167" target="_blank" rel="noopener">Start Free Trial</a>
+          <a class="btn btn-primary" id="trial-link-cta" href="https://account.bqool.com/freetrial?AffiliateID=167" target="_blank" rel="noopener">Start 30-Day Free Trial</a>
           <a class="btn btn-ghost" id="book-link-cta" href="https://bookings.cloud.microsoft/book/BookameetingwithChristianDelgado@bqool.com/?ismsaljsauthenabled" target="_blank" rel="noopener">Book a Meeting with Christian</a>
         </div>
       </section>

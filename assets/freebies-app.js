@@ -28,22 +28,25 @@
   }
 
   function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text);
+    function fallbackCopy() {
+      return new Promise(function (resolve, reject) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          resolve();
+        } catch (err) {
+          reject(err);
+        }
+        ta.remove();
+      });
     }
-    return new Promise(function (resolve, reject) {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        resolve();
-      } catch (err) {
-        reject(err);
-      }
-      ta.remove();
-    });
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(fallbackCopy);
+    }
+    return fallbackCopy();
   }
 
   function githubBlob(path) {
@@ -85,6 +88,7 @@
   function matches(item) {
     if (state.filter === "skill" && item.type !== "skill") return false;
     if (state.filter === "prompt" && item.type !== "prompt") return false;
+    if (state.filter === "pro" && String(item.badge || "").indexOf("Pro Prompt") !== 0) return false;
     if (!state.query) return true;
     var hay = [item.title, item.benefit, item.needs, item.badge, item.id].join(" ").toLowerCase();
     return hay.indexOf(state.query) !== -1;
@@ -232,6 +236,8 @@
           btn.textContent = "Copied!";
           toast("Copied!");
           setTimeout(function () { btn.textContent = "Copy Prompt"; }, 1400);
+        }).catch(function () {
+          toast("Copy failed");
         });
       }
       if (copySkill) {
