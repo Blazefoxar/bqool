@@ -1,0 +1,49 @@
+{
+  "page": "repricer-freebies",
+  "title": "AI + BQool Repricer Freebies",
+  "liveUrl": "https://blazefoxar.github.io/bqool/repricer-freebies/",
+  "items": [
+    {
+      "id": "bqool-repricer-margin-guardrail",
+      "type": "skill",
+      "badge": "AI Skill · Claude / Agents",
+      "title": "BQool Repricer Min/Max Margin Guardrail",
+      "benefit": "Turn a SKU cost and fee sheet into safe Min Price and Max Price guardrails, and flag any row that is missing cost or fee columns instead of guessing.",
+      "needs": "SKU cost and fee spreadsheet with SKU or ASIN, product cost, fees, and a target margin or ROI",
+      "path": "./skills/bqool-repricer-margin-guardrail/SKILL.md",
+      "githubPath": "repricer-freebies/skills/bqool-repricer-margin-guardrail/SKILL.md",
+      "zipPath": "./skills/bqool-repricer-margin-guardrail.zip",
+      "githubZipPath": "repricer-freebies/skills/bqool-repricer-margin-guardrail.zip"
+    },
+    {
+      "id": "min-max-margin-guardrail",
+      "type": "prompt",
+      "badge": "Prompt · ChatGPT & Claude",
+      "title": "Min/Max Margin Guardrail Prompt",
+      "benefit": "Paste this prompt to compute review-ready Min Price and Max Price values from your uploaded cost sheet before you enter them in BQool Repricer.",
+      "needs": "SKU cost and fee spreadsheet with SKU or ASIN, product cost, fees, and a target margin or ROI",
+      "path": "./prompts/min-max-margin-guardrail.txt",
+      "githubPath": "repricer-freebies/prompts/min-max-margin-guardrail.txt"
+    },
+    {
+      "id": "repricing-rule-strategy-helper",
+      "type": "prompt",
+      "badge": "Prompt · ChatGPT & Claude",
+      "title": "BQool Repricer Rule Strategy Helper",
+      "benefit": "Describe each SKU tier and get a clear Buy Box versus margin recommendation, plus concrete rule-setup checkpoints to review inside BQool Repricer.",
+      "needs": "SKU or ASIN notes: fulfillment type, Buy Box competition, stock health, and margin room",
+      "path": "./prompts/repricing-rule-strategy-helper.txt",
+      "githubPath": "repricer-freebies/prompts/repricing-rule-strategy-helper.txt"
+    },
+    {
+      "id": "buy-box-slow-mover-triage",
+      "type": "prompt",
+      "badge": "Prompt · ChatGPT & Claude",
+      "title": "Buy Box and Slow-Mover Inventory Triage",
+      "benefit": "Sort uploaded Amazon Business Report or FBA Inventory Age rows into Buy Box leaks, aging stock, and steady winners, then leave with a prioritized repricing list.",
+      "needs": "Amazon Business Report or FBA Inventory Age CSV",
+      "path": "./prompts/buy-box-slow-mover-triage.txt",
+      "githubPath": "repricer-freebies/prompts/buy-box-slow-mover-triage.txt"
+    }
+  ]
+}

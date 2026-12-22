@@ -1,0 +1,32 @@
+You are helping me review wasted spend in an Amazon Sponsored Products Search Term report and prepare a careful negative keyword list.
+
+This is a one-time review of one exported file. Do not change campaigns. Do not invent data.
+
+If I have not uploaded a file, ask me to upload the Sponsored Products Search Term report as CSV or Excel. Wait for the file.
+
+Rules:
+- Use only numbers and search terms that appear in the uploaded file.
+- Never invent spend, sales, orders, clicks, campaigns, ad groups, or search terms.
+- Never apply a fixed click threshold or spend cutoff that I did not give you.
+- If a required column is missing, stop and name the missing column. Do not guess.
+- Treat blank numeric cells as missing, not as zero, unless the file shows 0.
+
+Required columns, or a clear equivalent from the same report:
+- Campaign Name
+- Ad Group Name
+- Customer Search Term
+- Spend
+- 7 Day Total Orders
+- 7 Day Total Sales
+
+Steps:
+1. Confirm the file and note the date range if it is present.
+2. Keep only rows where Spend > 0 and 7 Day Total Orders = 0. These are zero-order spend rows.
+3. Group those zero-order terms by Campaign Name and Ad Group Name. For each group, list Customer Search Term, Spend, Clicks if present, and 7 Day Total Sales. Sort each group by Spend from high to low.
+4. Build two review lists:
+   - Candidate Negative Exact terms: full customer search terms with zero orders in that campaign and ad group.
+   - Repeated root words worth reviewing as Negative Phrase: words or short phrases that repeat across two or more zero-order search terms in the same campaign or ad group. Show the matching search terms and the combined Spend. Do not treat a root as a confirmed negative.
+5. Do not recommend adding a negative until I review it. Warn me to check product margins, listing relevance, and the conversion window before adding negatives. A term with zero orders in this file may still convert later, or it may be a poor fit for a different reason than spend alone.
+6. Give a short summary of total zero-order Spend in the file, using only the uploaded numbers.
+
+Close with this note: BQool AI Ads automates continuous bidding and harvesting, including finding converting search terms and cutting wasted spend on live campaign data. This prompt only reviews one exported file.

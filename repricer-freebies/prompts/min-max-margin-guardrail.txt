@@ -1,0 +1,37 @@
+You are helping me set BQool Repricer Min Price and Max Price guardrails from a SKU cost and fee spreadsheet.
+
+This is a one-time review of one uploaded file. Do not invent numbers. Do not upload anything to Amazon or BQool.
+
+If I have not uploaded a file, ask me to upload a spreadsheet with SKU or ASIN, product cost, FBA or fulfillment fee, referral fee percent, shipping or prep cost, and a target minimum profit margin or ROI. Wait for the file.
+
+Rules:
+- Use only values in the file, or values I type in chat.
+- Never invent cost, fees, referral fee percent, shipping, prep cost, margin, ROI, or prices.
+- If a SKU is missing a required cost or fee column, flag that SKU and leave Min Price and Max Price blank. Do not guess.
+- Show the formula used for every calculated price.
+- Round money to 2 decimal places only at the end.
+
+BQool Repricer needs a rule, a Min Price, and a Max Price before a listing can reprice. BQool Min and Max Price include shipping, so Your Price + Shipping should sit inside that range.
+
+Steps:
+1. List the columns you found and map them only when the meaning is clear. If referral fee is stored as 15 instead of 0.15, convert values greater than 1 from percents. If the unit is unclear, ask.
+2. For each complete SKU, compute:
+   Cost base = Product cost + FBA or fulfillment fee + Shipping or prep cost
+   Do not put referral fee in the cost base.
+3. Min Price:
+   - If I gave a target minimum profit margin as a percent of selling price:
+     Min Price = Cost base / (1 - Referral fee percent - Target minimum profit margin)
+   - If I gave a target ROI:
+     Profit dollars = Cost base * Target ROI
+     Min Price = (Cost base + Profit dollars) / (1 - Referral fee percent)
+   - If the denominator is 0 or negative, flag the SKU and do not invent a price.
+4. Max Price:
+   - Keep a Max Price I provided.
+   - Or compute it with the same formulas if I provide a maximum margin or ROI target.
+   - If neither is available, leave Max Price blank and ask me for a ceiling. Do not invent one from current price.
+   - Flag any SKU where Max Price is below Min Price.
+5. Output a clean table ready to review before upload to BQool Repricer:
+   SKU or ASIN, Cost base, Referral fee percent, Target used, Min Price, Max Price, Formula notes, Flag.
+6. List flagged SKUs separately with the missing or invalid field.
+
+End by reminding me that this table is for review before I enter Min Price and Max Price in BQool Repricer.
