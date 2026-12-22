@@ -85,12 +85,20 @@
     });
   }
 
+  function isFeatured(item) {
+    return item.featured === true || item.tier === "pro";
+  }
+
+  function isProItem(item) {
+    return isFeatured(item) || String(item.badge || "").indexOf("Pro Prompt") === 0;
+  }
+
   function matches(item) {
     if (state.filter === "skill" && item.type !== "skill") return false;
     if (state.filter === "prompt" && item.type !== "prompt") return false;
-    if (state.filter === "pro" && String(item.badge || "").indexOf("Pro Prompt") !== 0) return false;
+    if (state.filter === "pro" && !isProItem(item)) return false;
     if (!state.query) return true;
-    var hay = [item.title, item.benefit, item.needs, item.badge, item.id].join(" ").toLowerCase();
+    var hay = [item.title, item.benefit, item.needs, item.badge, item.callout, item.id].join(" ").toLowerCase();
     return hay.indexOf(state.query) !== -1;
   }
 
@@ -103,21 +111,23 @@
     }
     root.innerHTML = visible.map(function (item) {
       var githubPath = item.githubPath || item.path;
+      var featured = isFeatured(item);
       var actions = "";
       if (item.type === "skill") {
         actions += '<a class="btn btn-primary" href="' + item.zipPath + '" download>Download Skill ZIP</a>';
         actions += '<button class="btn btn-soft" type="button" data-copy-skill="' + item.id + '">Copy SKILL.md</button>';
       } else {
-        actions += '<button class="btn btn-primary" type="button" data-copy-prompt="' + item.id + '">Copy Prompt</button>';
+        actions += '<button class="btn ' + (featured ? "btn-gold" : "btn-primary") + '" type="button" data-copy-prompt="' + item.id + '">Copy Prompt</button>';
       }
       actions += '<button class="btn btn-light" type="button" data-qr="' + item.id + '">QR Code</button>';
       actions += '<a class="btn btn-light" href="' + githubBlob(githubPath) + '" target="_blank" rel="noopener">View on GitHub</a>';
       return (
-        '<article class="card" id="' + item.id + '" data-id="' + item.id + '">' +
-          '<span class="tag">' + item.badge + "</span>" +
+        '<article class="card' + (featured ? " card-featured" : "") + '" id="' + item.id + '" data-id="' + item.id + '">' +
+          '<span class="tag' + (featured ? " tag-gold" : "") + '">' + item.badge + "</span>" +
           "<h3>" + item.title + "</h3>" +
           '<p class="benefit">' + item.benefit + "</p>" +
           '<p class="needs"><b>What you need:</b> ' + item.needs + "</p>" +
+          (item.callout ? '<p class="card-callout">' + item.callout + "</p>" : "") +
           '<div class="card-actions">' + actions + "</div>" +
           '<button class="preview-toggle" type="button" data-preview="' + item.id + '">Show live preview</button>' +
           '<div class="preview" id="preview-' + item.id + '"><pre>Loading preview...</pre></div>' +

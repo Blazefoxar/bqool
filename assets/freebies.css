@@ -302,6 +302,30 @@ button, input { font-family: inherit; }
   box-shadow: 0 0 0 3px rgba(26,107,255,.18), 0 10px 28px rgba(11, 23, 54, .08);
 }
 
+.card-featured {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #FFF8E6 0%, #FFFDF6 38%, #ffffff 100%);
+  border: 2px solid #D4A017;
+  box-shadow: 0 0 0 1px rgba(234, 179, 8, .28), 0 16px 36px rgba(212, 160, 23, .18);
+  padding-top: 24px;
+}
+
+.card-featured:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #B8860B, #D4A017, #EAB308, #F5C542);
+}
+
+.card-featured.highlight {
+  border-color: #D4A017;
+  box-shadow: 0 0 0 3px rgba(234, 179, 8, .32), 0 16px 36px rgba(212, 160, 23, .22);
+}
+
 .tag {
   display: inline-block;
   font-size: 11px;
@@ -312,6 +336,48 @@ button, input { font-family: inherit; }
   border-radius: 999px;
   background: var(--ice);
   color: var(--navy);
+}
+
+.tag-gold {
+  max-width: 100%;
+  background: linear-gradient(90deg, #D4A017, #EAB308);
+  color: #0B1736;
+  letter-spacing: .06em;
+  box-shadow: 0 4px 12px rgba(212, 160, 23, .22);
+}
+
+.card-callout {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #FFF4D0;
+  border: 1px solid #EAB308;
+  color: #0B1736;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #F5C542, #D4A017);
+  color: #0B1736;
+  border: 1px solid #B8860B;
+  box-shadow: 0 6px 16px rgba(212, 160, 23, .28);
+}
+
+.btn-gold:hover,
+.btn-gold:focus-visible {
+  background: linear-gradient(180deg, #F8D56A, #E0B01A);
+  color: #0B1736;
+}
+
+.card-featured .preview-toggle {
+  color: #8A5A00;
+}
+
+.card-featured .preview {
+  background: #FFF9EC;
+  border-color: #E8D39A;
 }
 
 .card h3 {
@@ -554,4 +620,6 @@ button, input { font-family: inherit; }
   .wrap { width: min(1120px, calc(100% - 24px)); }
   .card h3 { font-size: 22px; }
   .hero { padding: 32px 0 28px; }
+  .tag-gold { letter-spacing: .04em; }
+  .card-callout { font-size: 13px; }
 }
