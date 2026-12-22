@@ -88,6 +88,7 @@
       border-radius: 999px;
       padding: 10px 16px;
       line-height: 1;
+      white-space: nowrap;
     }
     .toolbar button {
       background: transparent;
@@ -95,6 +96,10 @@
       border: 1px solid rgba(255,255,255,.28);
     }
     .toolbar .toolbar-cta { background: var(--blue); color: #fff; }
+    .toolbar .toolbar-book {
+      background: #fff;
+      color: var(--navy);
+    }
 
     .deck {
       display: flex;
@@ -522,12 +527,12 @@
       position: absolute;
       left: .62in;
       right: .62in;
-      bottom: .78in;
-      height: 2.55in;
+      bottom: .70in;
+      height: 2.78in;
       background: var(--navy);
       border-radius: 22px;
       color: #fff;
-      padding: .32in .38in;
+      padding: .28in .36in;
       overflow: hidden;
     }
     .p4 .cta .glow {
@@ -543,25 +548,45 @@
     .p4 .cta h2 {
       font-family: Fraunces, serif;
       font-weight: 500;
-      font-size: 28px;
+      font-size: 26px;
       line-height: 1.08;
       letter-spacing: -.02em;
       margin-top: 8px;
-      max-width: 5.4in;
+      max-width: 6.6in;
     }
     .p4 .cta h2 em { font-style: italic; color: var(--sky); }
     .p4 .cta .row {
       position: absolute;
-      left: .38in;
-      right: .38in;
-      bottom: .28in;
+      left: .36in;
+      right: .36in;
+      bottom: .42in;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 16px;
     }
+    .who { min-width: 0; flex: 1; }
     .who b { display: block; font-size: 15px; }
     .who span { display: block; font-size: 11.5px; color: rgba(255,255,255,.72); margin-top: 3px; }
+    .p4 .cta .book-link {
+      position: absolute;
+      left: .36in;
+      right: .36in;
+      bottom: .16in;
+      font-size: 10px;
+      line-height: 1.35;
+      color: var(--sky);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      overflow-wrap: anywhere;
+    }
+    .cta-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      flex: none;
+    }
     .btn {
       background: var(--blue);
       color: #fff;
@@ -574,6 +599,11 @@
       text-align: left;
     }
     .btn small { display: block; font-weight: 500; font-size: 9.5px; margin-top: 3px; opacity: .8; }
+    .btn.ghost {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.32);
+      padding: 10px 16px;
+    }
     .p4 .foot { bottom: .32in; }
 
     @media screen and (max-width: 920px) {
@@ -594,8 +624,8 @@
     }
     @media screen and (max-width: 560px) {
       .toolbar { flex-wrap: wrap; }
-      .toolbar .actions { width: 100%; }
-      .toolbar button, .toolbar .toolbar-cta { flex: 1; text-align: center; }
+      .toolbar .actions { width: 100%; flex-wrap: wrap; }
+      .toolbar button, .toolbar .toolbar-cta { flex: 1 1 calc(50% - 6px); text-align: center; }
     }
 
     @media print {
@@ -619,6 +649,7 @@
     </div>
     <div class="actions">
       <button type="button" onclick="window.print()">Print / Save as PDF</button>
+      <a class="toolbar-cta toolbar-book" href="https://bookings.cloud.microsoft/book/BookameetingwithChristianDelgado@bqool.com/?ismsaljsauthenabled" target="_blank" rel="noopener noreferrer">Book a Meeting</a>
       <a class="toolbar-cta" href="https://account.bqool.com/freetrial?AffiliateID=167" target="_blank" rel="noopener">BQool AI Ads Free Trial</a>
     </div>
   </header>
@@ -862,16 +893,20 @@
         </div>
         <div class="cta">
           <div class="glow"></div>
-          <div class="eyebrow">Plan the next collaboration</div>
-          <h2>Pick a format. We will build the session <em>around your audience</em>.</h2>
+          <div class="eyebrow">Contact and next steps</div>
+          <h2>Book a call with Christian. We will build the session <em>around your audience</em>.</h2>
           <div class="row">
             <div class="who">
               <b>Christian Delgado</b>
               <span>Business Development Manager, BQool</span>
-              <span><a href="https://www.bqool.com/advertising" target="_blank" rel="noopener">bqool.com/advertising</a></span>
+              <span>Coaches, podcast hosts, and partners can schedule directly.</span>
             </div>
-            <a class="btn" href="https://account.bqool.com/freetrial?AffiliateID=167" target="_blank" rel="noopener">Start the free trial<small>account.bqool.com/freetrial?AffiliateID=167</small></a>
+            <div class="cta-actions">
+              <a class="btn" href="https://bookings.cloud.microsoft/book/BookameetingwithChristianDelgado@bqool.com/?ismsaljsauthenabled" target="_blank" rel="noopener noreferrer">Book a Meeting with Christian<small>Microsoft Bookings</small></a>
+              <a class="btn ghost" href="https://account.bqool.com/freetrial?AffiliateID=167" target="_blank" rel="noopener">Start the free trial<small>account.bqool.com/freetrial?AffiliateID=167</small></a>
+            </div>
           </div>
+          <a class="book-link" href="https://bookings.cloud.microsoft/book/BookameetingwithChristianDelgado@bqool.com/?ismsaljsauthenabled" target="_blank" rel="noopener noreferrer">https://bookings.cloud.microsoft/book/BookameetingwithChristianDelgado@bqool.com/?ismsaljsauthenabled</a>
         </div>
         <div class="foot">
           <span>BQOOL AI ADS · PARTNER AND COACH KIT</span>
