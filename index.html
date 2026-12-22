@@ -414,7 +414,145 @@
     .reason b { display: block; font-size: 12px; color: var(--navy); margin: 5px 0 5px; line-height: 1.3; }
     .reason span { font-size: 10px; line-height: 1.45; color: var(--muted); }
 
-    /* PAGE 3 */
+    /* PAGE 3: YouTube */
+    .pyt { background: #fff; }
+    .pytbody {
+      position: absolute;
+      top: 1.08in;
+      left: .62in;
+      right: .62in;
+      bottom: .58in;
+      display: flex;
+      flex-direction: column;
+      gap: .10in;
+    }
+    .pytbody .sec { position: static; left: auto; right: auto; }
+    .pyt h2 { font-size: 26px; }
+    .ytchannels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .ytchan {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--mist);
+      text-decoration: none;
+      color: inherit;
+    }
+    .ytchan img {
+      width: 100%;
+      height: 1.30in;
+      object-fit: cover;
+      object-position: top center;
+      background: #fff;
+    }
+    .ytchan .ytmeta { padding: 7px 11px 8px; }
+    .ytchan .yttop {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .ytchan .tag,
+    .ytint .tag {
+      display: inline-block;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--ice);
+      color: var(--navy);
+    }
+    .ytchan b {
+      display: block;
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .ytchan .ytstats {
+      display: block;
+      margin-top: 2px;
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .ytchan .ytlink,
+    .ytint .ytlink {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: underline;
+      text-underline-offset: 1px;
+    }
+    .ytintshead {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .ytintshead h3 {
+      font-family: Fraunces, serif;
+      font-weight: 500;
+      font-size: 17px;
+      color: var(--navy);
+      letter-spacing: -.01em;
+    }
+    .ytintshead span { font-size: 10px; color: var(--muted); }
+    .ytints {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .ytint {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      text-decoration: none;
+      color: inherit;
+    }
+    .ytint .thumb { position: relative; }
+    .ytint img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      object-fit: cover;
+      object-position: center;
+      background: #0b1e3d;
+    }
+    .ytint .tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(255,255,255,.94);
+    }
+    .ytint .ytmeta { padding: 6px 10px 8px; }
+    .ytint b {
+      display: block;
+      font-size: 11.5px;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .ytint .yttitle {
+      display: block;
+      margin-top: 2px;
+      font-size: 9.6px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    /* PAGE 4 */
     .aud { top: 1.12in; display: grid; grid-template-columns: 2.45in 1fr; gap: .32in; align-items: start; }
     .aud p.lead { font-size: 12px; line-height: 1.55; color: var(--muted); margin-top: 10px; }
     .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -473,7 +611,7 @@
     .card .best span { font-weight: 500; color: var(--muted); }
     .card.hl .best span { color: rgba(255,255,255,.7); }
 
-    /* PAGE 4 */
+    /* PAGE 5 */
     .p4 { background: var(--mist); }
     .feat { top: 1.12in; }
     .featgrid {
@@ -783,13 +921,110 @@
 
     <!-- PAGE 3 -->
     <div class="page-wrap">
+      <section class="page pyt">
+        <div class="hdr">
+          <div class="mark">
+            <div class="badge">BQ</div>
+            <div class="name">BQool AI Ads</div>
+          </div>
+          <div class="pg">YouTube · 03</div>
+        </div>
+        <div class="pytbody">
+          <div class="sec">
+            <div class="eyebrow">YouTube Channels &amp; Interviews (English &amp; Spanish)</div>
+            <h2>Watch the channels and <em>featured interviews</em>.</h2>
+          </div>
+          <div class="ytchannels">
+            <a class="ytchan" href="https://www.youtube.com/@BQool" target="_blank" rel="noopener">
+              <img src="./assets/yt-bqool-en-channel.png" alt="BQool English YouTube channel page for @BQool">
+              <div class="ytmeta">
+                <div class="yttop">
+                  <span class="tag">English</span>
+                </div>
+                <b>BQool · @BQool</b>
+                <span class="ytstats">4.98K subscribers · 653 videos</span>
+                <span class="ytlink">youtube.com/@BQool</span>
+              </div>
+            </a>
+            <a class="ytchan" href="https://www.youtube.com/@BQoolEspanol" target="_blank" rel="noopener">
+              <img src="./assets/yt-bqool-es-channel.png" alt="BQool Español YouTube channel page for @BQoolEspanol">
+              <div class="ytmeta">
+                <div class="yttop">
+                  <span class="tag">Spanish</span>
+                </div>
+                <b>BQool Español · @BQoolEspanol</b>
+                <span class="ytstats">842 subscribers · 239 videos</span>
+                <span class="ytlink">youtube.com/@BQoolEspanol</span>
+              </div>
+            </a>
+          </div>
+          <div class="ytintshead">
+            <h3>Featured interviews</h3>
+            <span>2 English · 2 Spanish</span>
+          </div>
+          <div class="ytints">
+            <a class="ytint" href="https://www.youtube.com/watch?v=Nth-dHEJq9Y" target="_blank" rel="noopener">
+              <div class="thumb">
+                <img src="./assets/yt-interview-en-1.jpg" alt="Aleksej Leal and Christian Delgado in an English YouTube interview">
+                <span class="tag">English</span>
+              </div>
+              <div class="ytmeta">
+                <b>Aleksej Leal &amp; Christian Delgado</b>
+                <span class="yttitle">Rebuilt Your Amazon Business by Working With Brands</span>
+                <span class="ytlink">Watch on YouTube</span>
+              </div>
+            </a>
+            <a class="ytint" href="https://www.youtube.com/watch?v=Fvc5tRUiMq4" target="_blank" rel="noopener">
+              <div class="thumb">
+                <img src="./assets/yt-interview-en-2.jpg" alt="Jay LaRosa and Christian Delgado in an English YouTube interview">
+                <span class="tag">English</span>
+              </div>
+              <div class="ytmeta">
+                <b>Jay LaRosa &amp; Christian Delgado</b>
+                <span class="yttitle">Amazon FBA Has Totally Changed. Here's What You Must Know</span>
+                <span class="ytlink">Watch on YouTube</span>
+              </div>
+            </a>
+            <a class="ytint" href="https://www.youtube.com/watch?v=BcGCF_5zhQQ" target="_blank" rel="noopener">
+              <div class="thumb">
+                <img src="./assets/yt-interview-es-1.jpg" alt="Eric Vela of Marketplace Lab and Christian Delgado in a Spanish YouTube interview">
+                <span class="tag">Spanish</span>
+              </div>
+              <div class="ytmeta">
+                <b>Eric Vela (Marketplace Lab) &amp; Christian Delgado</b>
+                <span class="yttitle">Amazon Ads más allá del ROAS: cómo crecer con una estrategia de embudo completo</span>
+                <span class="ytlink">Watch on YouTube</span>
+              </div>
+            </a>
+            <a class="ytint" href="https://www.youtube.com/watch?v=7LIV0wB89m8" target="_blank" rel="noopener">
+              <div class="thumb">
+                <img src="./assets/yt-interview-es-2.jpg" alt="Raúl Díaz of Marketplace Lab and Christian Delgado in a Spanish YouTube interview">
+                <span class="tag">Spanish</span>
+              </div>
+              <div class="ytmeta">
+                <b>Raúl Díaz (Marketplace Lab) &amp; Christian Delgado</b>
+                <span class="yttitle">Amazon Ads con IA: qué automatizar y qué revisar tú</span>
+                <span class="ytlink">Watch on YouTube</span>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="foot">
+          <span>BQOOL AI ADS · PARTNER AND COACH KIT</span>
+          <span>YouTube: @BQool and @BQoolEspanol</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="page-wrap">
       <section class="page p2">
         <div class="hdr">
           <div class="mark">
             <div class="badge">BQ</div>
             <div class="name">BQool AI Ads</div>
           </div>
-          <div class="pg">Formats · 03</div>
+          <div class="pg">Formats · 04</div>
         </div>
         <div class="sec aud">
           <div>
@@ -858,7 +1093,7 @@
       </section>
     </div>
 
-    <!-- PAGE 4 -->
+    <!-- PAGE 5 -->
     <div class="page-wrap">
       <section class="page p4">
         <div class="hdr">
@@ -866,7 +1101,7 @@
             <div class="badge">BQ</div>
             <div class="name">BQool AI Ads</div>
           </div>
-          <div class="pg">Offer and next steps · 04</div>
+          <div class="pg">Offer and next steps · 05</div>
         </div>
         <div class="sec feat">
           <div class="eyebrow">What students and clients get</div>
