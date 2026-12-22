@@ -27,6 +27,45 @@
     toast._t = setTimeout(function () { el.classList.remove("show"); }, 1600);
   }
 
+  var COPY_ICON =
+    '<svg class="copy-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false">' +
+      '<rect x="8.25" y="8.25" width="11.5" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.75"/>' +
+      '<path d="M15.5 8.25V6.4A2.15 2.15 0 0 0 13.35 4.25h-7.1A2.15 2.15 0 0 0 4.1 6.4v9.2A2.15 2.15 0 0 0 6.25 17.75H8.25" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>' +
+    "</svg>";
+
+  var CHECK_ICON =
+    '<svg class="copy-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false">' +
+      '<path d="M5 12.4 9.35 16.8 19 7.1" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/>' +
+    "</svg>";
+
+  function copyControlInner(label, copied) {
+    return (copied ? CHECK_ICON : COPY_ICON) + '<span class="copy-label">' + (copied ? "Copied" : label) + "</span>";
+  }
+
+  function setCopyControl(btn, copied, idleLabel) {
+    btn.classList.toggle("is-copied", copied);
+    btn.innerHTML = copyControlInner(idleLabel, copied);
+  }
+
+  function flashCopied(btn, idleLabel) {
+    setCopyControl(btn, true, idleLabel);
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(function () {
+      setCopyControl(btn, false, idleLabel);
+    }, 1800);
+  }
+
+  function copyItemText(item, btn, idleLabel) {
+    fetchText(item.path).then(function (text) {
+      return copyText(text);
+    }).then(function () {
+      flashCopied(btn, idleLabel);
+      toast("Copied!");
+    }).catch(function () {
+      toast("Copy failed");
+    });
+  }
+
   function copyText(text) {
     function fallbackCopy() {
       return new Promise(function (resolve, reject) {
@@ -123,9 +162,9 @@
       var actions = "";
       if (item.type === "skill") {
         actions += '<a class="btn btn-primary" href="' + item.zipPath + '" download>Download Skill ZIP</a>';
-        actions += '<button class="btn btn-soft" type="button" data-copy-skill="' + item.id + '">Copy SKILL.md</button>';
+        actions += '<button class="btn btn-soft btn-copy" type="button" data-copy-skill="' + item.id + '">' + copyControlInner("Copy SKILL.md", false) + "</button>";
       } else {
-        actions += '<button class="btn ' + (featured ? "btn-gold" : "btn-primary") + '" type="button" data-copy-prompt="' + item.id + '">Copy Prompt</button>';
+        actions += '<button class="btn ' + (featured ? "btn-gold" : "btn-primary") + ' btn-copy" type="button" data-copy-prompt="' + item.id + '">' + copyControlInner("Copy Prompt", false) + "</button>";
       }
       actions += '<button class="btn btn-light" type="button" data-qr="' + item.id + '">QR Code</button>';
       actions += '<a class="btn btn-light" href="' + githubBlob(githubPath) + '" target="_blank" rel="noopener">View on GitHub</a>';
@@ -138,7 +177,14 @@
           (item.callout ? renderCallout(item.callout) : "") +
           '<div class="card-actions">' + actions + "</div>" +
           '<button class="preview-toggle" type="button" data-preview="' + item.id + '">Show live preview</button>' +
-          '<div class="preview" id="preview-' + item.id + '"><pre>Loading preview...</pre></div>' +
+          '<div class="preview" id="preview-' + item.id + '">' +
+            '<div class="preview-bar">' +
+              '<button class="preview-copy btn-copy" type="button" data-copy-preview="' + item.id + '" aria-label="Copy full prompt" title="Copy full prompt">' +
+                copyControlInner("Copy", false) +
+              "</button>" +
+            "</div>" +
+            "<pre>Loading preview...</pre>" +
+          "</div>" +
         "</article>"
       );
     }).join("");
@@ -236,41 +282,33 @@
       });
     });
     $("#cards").addEventListener("click", function (e) {
-      var previewId = e.target.getAttribute("data-preview");
-      var copyPrompt = e.target.getAttribute("data-copy-prompt");
-      var copySkill = e.target.getAttribute("data-copy-skill");
-      var qrId = e.target.getAttribute("data-qr");
-      if (previewId) {
+      var previewBtn = e.target.closest("[data-preview]");
+      var copyPromptBtn = e.target.closest("[data-copy-prompt]");
+      var copySkillBtn = e.target.closest("[data-copy-skill]");
+      var copyPreviewBtn = e.target.closest("[data-copy-preview]");
+      var qrBtn = e.target.closest("[data-qr]");
+      if (previewBtn) {
+        var previewId = previewBtn.getAttribute("data-preview");
         var item = state.items.filter(function (it) { return it.id === previewId; })[0];
         if (item) openPreview(item, false);
       }
-      if (copyPrompt) {
+      if (copyPromptBtn) {
+        var copyPrompt = copyPromptBtn.getAttribute("data-copy-prompt");
         var promptItem = state.items.filter(function (it) { return it.id === copyPrompt; })[0];
-        if (!promptItem) return;
-        var btn = e.target;
-        fetchText(promptItem.path).then(function (text) {
-          return copyText(text);
-        }).then(function () {
-          btn.textContent = "Copied!";
-          toast("Copied!");
-          setTimeout(function () { btn.textContent = "Copy Prompt"; }, 1400);
-        }).catch(function () {
-          toast("Copy failed");
-        });
+        if (promptItem) copyItemText(promptItem, copyPromptBtn, "Copy Prompt");
       }
-      if (copySkill) {
+      if (copySkillBtn) {
+        var copySkill = copySkillBtn.getAttribute("data-copy-skill");
         var skillItem = state.items.filter(function (it) { return it.id === copySkill; })[0];
-        if (!skillItem) return;
-        var skillBtn = e.target;
-        fetchText(skillItem.path).then(function (text) {
-          return copyText(text);
-        }).then(function () {
-          skillBtn.textContent = "Copied!";
-          toast("Copied!");
-          setTimeout(function () { skillBtn.textContent = "Copy SKILL.md"; }, 1400);
-        });
+        if (skillItem) copyItemText(skillItem, copySkillBtn, "Copy SKILL.md");
       }
-      if (qrId) {
+      if (copyPreviewBtn) {
+        var copyPreview = copyPreviewBtn.getAttribute("data-copy-preview");
+        var previewItem = state.items.filter(function (it) { return it.id === copyPreview; })[0];
+        if (previewItem) copyItemText(previewItem, copyPreviewBtn, "Copy");
+      }
+      if (qrBtn) {
+        var qrId = qrBtn.getAttribute("data-qr");
         var qrItem = state.items.filter(function (it) { return it.id === qrId; })[0];
         if (qrItem) openModal(qrItem);
       }
