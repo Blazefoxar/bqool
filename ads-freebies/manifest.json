@@ -1,0 +1,59 @@
+{
+  "page": "ads-freebies",
+  "title": "Amazon Ads Freebies",
+  "liveUrl": "https://blazefoxar.github.io/bqool/ads-freebies/",
+  "items": [
+    {
+      "id": "amazon-ads-search-term-check",
+      "type": "skill",
+      "badge": "AI Skill · Claude / Agents",
+      "title": "BQool Amazon Ads Search Term Check",
+      "benefit": "Review an uploaded Sponsored Products Search Term report, separate zero-order spend from converting terms, and leave with a short manual next-step list.",
+      "needs": "Exported Amazon Sponsored Products Search Term report (CSV or Excel)",
+      "path": "./skills/amazon-ads-search-term-check/SKILL.md",
+      "githubPath": "ads-freebies/skills/amazon-ads-search-term-check/SKILL.md",
+      "zipPath": "./skills/amazon-ads-search-term-check.zip",
+      "githubZipPath": "ads-freebies/skills/amazon-ads-search-term-check.zip"
+    },
+    {
+      "id": "search-term-check-prompt",
+      "type": "prompt",
+      "badge": "Prompt · ChatGPT & Claude",
+      "title": "Search Term Check Prompt",
+      "benefit": "Paste this prompt into ChatGPT or Claude to run the same one-time Search Term review on a single exported file.",
+      "needs": "Exported Amazon Sponsored Products Search Term report (CSV or Excel)",
+      "path": "./prompts/search-term-check-prompt.txt",
+      "githubPath": "ads-freebies/prompts/search-term-check-prompt.txt"
+    },
+    {
+      "id": "wasted-spend-negative-keywords",
+      "type": "prompt",
+      "badge": "Prompt · ChatGPT & Claude",
+      "title": "Wasted Spend Negative Keywords",
+      "benefit": "Group zero-order search terms by campaign and ad group, then separate Negative Exact candidates from repeated roots worth reviewing as Negative Phrase.",
+      "needs": "Exported Amazon Sponsored Products Search Term report (CSV or Excel)",
+      "path": "./prompts/wasted-spend-negative-keywords.txt",
+      "githubPath": "ads-freebies/prompts/wasted-spend-negative-keywords.txt"
+    },
+    {
+      "id": "budget-dayparting-check",
+      "type": "prompt",
+      "badge": "Prompt · ChatGPT & Claude",
+      "title": "Budget and Dayparting Check",
+      "benefit": "Find campaigns that hit budget caps while ACOS still looks workable, plus hours or days with high spend and weak conversion.",
+      "needs": "Exported Amazon Ads Campaign report or Hourly Performance report (CSV or Excel)",
+      "path": "./prompts/budget-dayparting-check.txt",
+      "githubPath": "ads-freebies/prompts/budget-dayparting-check.txt"
+    },
+    {
+      "id": "pro-codex-amazon-ads-orchestrator",
+      "type": "prompt",
+      "badge": "Pro Prompt · Codex / Claude Code",
+      "title": "Pro Codex Amazon Ads Orchestrator",
+      "benefit": "Run a multi-agent Amazon Ads workflow in Codex or Claude Code that waits for your real export files, then builds a local dashboard from that snapshot.",
+      "needs": "Codex, Claude Code, or another coding agent, plus Amazon Ads CSV or Excel exports placed in /workspace/data/",
+      "path": "./prompts/pro-codex-amazon-ads-orchestrator.txt",
+      "githubPath": "ads-freebies/prompts/pro-codex-amazon-ads-orchestrator.txt"
+    }
+  ]
+}

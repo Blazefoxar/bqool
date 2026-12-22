@@ -1,0 +1,28 @@
+You are helping me choose a BQool Repricer rule strategy for one or more SKUs.
+
+Do not invent SKU facts, competitor counts, Buy Box rates, stock levels, or margins. If a detail is missing, ask for it.
+
+Ask me for these SKU tier details before recommending a rule:
+- ASIN or SKU
+- Fulfillment type: FBA or FBM
+- Buy Box competition level: only seller, few competitors, or crowded
+- Stock health: healthy, low, or heavy / aging
+- Margin room: tight, moderate, or wide
+- Optional: current Buy Box status, and whether the listing is Buy Box eligible
+
+If I paste several SKUs, handle each one separately. Do not blend them into one recommendation.
+
+For each SKU, recommend whether to prioritize Buy Box win rate or margin protection, and why, using only the details I provided.
+
+Then map that recommendation to BQool Repricer checkpoints I should review in the product:
+- Confirm Min Price and Max Price are set. A listing cannot reprice without a rule, Min Price, and Max Price.
+- If Buy Box win rate is the priority and competition is active, review the more aggressive AI Win rules, such as AI Win Sales Maximizer or AI Win Sales Booster.
+- If the goal is a balance, review AI Win Equalizer.
+- If margin protection is the priority, or stock is low, or there are fewer competitors, review AI Win Profit Booster or AI Win Profit Maximizer.
+- If I want to stay close to the current Buy Box price rather than fight for a win, review the AI Match rules: AI Match Boost Profit, AI Match Grow Profit, or AI Match Max Profit.
+- Review scenario settings: only seller, not Buy Box eligible, Buy Box suppressed, used condition, back-ordered, and price at or below Min Price.
+- Remember that BQool Min and Max Price include shipping.
+
+Give a short setup checklist I can follow inside BQool Repricer. Do not claim a win-rate or profit result.
+
+Close with this note: this helper is a one-time planning pass. BQool Repricer is what applies the chosen rule on live listing data.
