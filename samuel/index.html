@@ -240,52 +240,77 @@
       color: rgba(255,255,255,.85);
     }
     .p1 .prep b { color: var(--sky); }
-    .hero { position: absolute; left: .62in; right: .62in; top: 1.12in; }
-    .hero .eyebrow { color: var(--sky); margin-bottom: 12px; }
+    .p1body {
+      position: absolute;
+      top: 1.02in;
+      left: .62in;
+      right: .62in;
+      bottom: .58in;
+      display: flex;
+      flex-direction: column;
+      gap: .11in;
+    }
+    .hero { position: static; left: auto; right: auto; top: auto; }
+    .hero .eyebrow { color: var(--sky); margin-bottom: 8px; }
     .hero h1 {
       font-family: Fraunces, serif;
       font-weight: 500;
-      font-size: 38px;
+      font-size: 30px;
       line-height: 1.05;
       letter-spacing: -.025em;
       max-width: 7.2in;
     }
     .hero h1 em { font-style: italic; color: var(--sky); }
     .hero .role {
-      margin-top: 10px;
+      margin-top: 8px;
       font-size: 13px;
       font-weight: 600;
       color: #fff;
     }
     .hero .role span { color: rgba(255,255,255,.7); font-weight: 500; }
     .hero p {
-      margin-top: 10px;
-      font-size: 12.5px;
-      line-height: 1.52;
+      margin-top: 8px;
+      font-size: 11.5px;
+      line-height: 1.45;
       color: rgba(255,255,255,.78);
-      max-width: 6.9in;
+      max-width: 7.15in;
     }
+    .hero-still { position: static; }
+    .hero-still .shot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .p1 .hero-still .shot img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 4.12in;
+      object-fit: contain;
+      background: #08162c;
+    }
+    .hero-still .shot figcaption { width: 100%; }
     .kpis {
-      position: absolute;
-      left: .62in;
-      right: .62in;
-      top: 3.78in;
+      position: static;
+      left: auto;
+      right: auto;
+      top: auto;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
     }
     .kpi {
       border-radius: 16px;
-      padding: 14px 13px 12px;
+      padding: 11px 12px 10px;
       background: rgba(255,255,255,.06);
       border: 1px solid rgba(255,255,255,.16);
-      min-height: 1.28in;
+      min-height: 1.02in;
     }
     .kpi.a { background: var(--blue); border-color: var(--blue); }
     .kpi .num {
       font-family: Fraunces, serif;
       font-weight: 500;
-      font-size: 28px;
+      font-size: 24px;
       line-height: .95;
       letter-spacing: -.03em;
     }
@@ -300,21 +325,12 @@
       letter-spacing: .02em;
     }
     .note {
-      position: absolute;
-      left: .62in;
-      right: .62in;
-      top: 5.18in;
+      position: static;
+      left: auto;
+      right: auto;
+      top: auto;
       font-size: 9.5px;
       color: rgba(255,255,255,.62);
-    }
-    .proofs {
-      position: absolute;
-      left: .62in;
-      right: .62in;
-      top: 5.46in;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
     }
     .shot {
       border-radius: 16px;
@@ -336,6 +352,7 @@
       color: rgba(255,255,255,.78);
     }
     .shot figcaption b { display: block; color: #fff; font-size: 11px; margin-bottom: 2px; }
+    .shotlink { color: var(--sky); text-decoration: underline; text-underline-offset: 1px; }
     .p1 .foot { color: rgba(255,255,255,.55); }
 
     .p2 { background: #fff; }
@@ -367,11 +384,22 @@
       width: auto;
       height: auto;
       max-width: 100%;
-      max-height: 3.42in;
+      max-height: 2.52in;
       object-fit: contain;
       object-position: center;
     }
-    .livefull .shot.zoom img { max-height: 3.08in; }
+    .livefull .shot.zoom img { max-height: 2.34in; }
+    .livepair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .livepair .shot img {
+      width: 100%;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
+    }
     .livefull .shot figcaption { width: 100%; }
     .livefull .shot figcaption {
       color: rgba(255,255,255,.8);
@@ -748,11 +776,18 @@
           </div>
           <div class="prep">Built for <b>hosts and organizers</b></div>
         </div>
+        <div class="p1body">
         <div class="hero">
           <div class="eyebrow">Summit sessions, seller communities, podcasts, and YouTube interviews</div>
           <h1>Samuel Krushnisky, <em>ready for your next seller audience</em>.</h1>
           <div class="role">Marketing Strategy Manager, BQool <span class="cjk">柯百勝</span></div>
           <p>Samuel brings more than 15 years of marketing and business development experience, including 8 years leading local and international teams. He is bilingual in English and Mandarin Chinese, and he leads multi-country marketing strategy across product, brand, promotion, channel growth, SEO/SEM, and agency collaboration.</p>
+        </div>
+        <div class="hero-still">
+          <figure class="shot">
+            <img src="../assets/samuel-yt-repricing101.jpg" alt="Samuel Krushnisky hosting Repricing 101 with Samuel on the BQool YouTube channel">
+            <figcaption><b>Repricing 101 with Samuel, BQool YouTube (May 2024)</b>Studio frame from the playlist introduction on @BQool.</figcaption>
+          </figure>
         </div>
         <div class="kpis">
           <div class="kpi a">
@@ -777,15 +812,6 @@
           </div>
         </div>
         <div class="note">Practical focus: AI-powered Amazon seller workflows, repricing automation, and Amazon advertising optimization.</div>
-        <div class="proofs">
-          <figure class="shot">
-            <img src="../assets/samuel-flips4miles.jpg" alt="Flips4Miles live interview with Samuel Krushnisky of BQool">
-            <figcaption><b>Flips4Miles live interview</b>Samuel joining Flips4Miles for a live conversation on Amazon selling and BQool.</figcaption>
-          </figure>
-          <figure class="shot">
-            <img src="../assets/samuel-zoom-panel.jpg" alt="Multi-speaker Amazon seller Zoom panel with Samuel Krushnisky">
-            <figcaption><b>Multi-speaker Amazon seller Zoom panel</b>Samuel with Goflow, Gary Huang of 7 Figure Seller Summit, and Moshe Scheiner.</figcaption>
-          </figure>
         </div>
         <div class="foot">
           <span>BQOOL · SAMUEL KRUSHNISKY MEDIA KIT</span>
@@ -805,8 +831,18 @@
         </div>
         <div class="livebody">
           <div class="sec">
-            <div class="eyebrow">Featured live appearances</div>
-            <h2>Already on camera with <em>seller hosts</em>.</h2>
+            <div class="eyebrow">Featured appearances on camera</div>
+            <h2>Four real visuals hosts can <em>review quickly</em>.</h2>
+          </div>
+          <div class="livepair">
+            <figure class="shot">
+              <img src="../assets/samuel-yt-repricing101.jpg" alt="Samuel Krushnisky in the Repricing 101 with Samuel playlist introduction">
+              <figcaption><b>Repricing 101 with Samuel</b>BQool YouTube, May 2024. <a class="shotlink" href="https://www.youtube.com/watch?v=7FYNh3JpXOo" target="_blank" rel="noopener">Watch the introduction</a></figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="../assets/samuel-yt-webinar-harb.jpg" alt="Samuel Krushnisky hosting the Christopher Harb webinar">
+              <figcaption><b>Webinar with Christopher Harb</b>Samuel hosting on BQool YouTube, Feb 2022. <a class="shotlink" href="https://www.youtube.com/watch?v=EkMepHw2GuU" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
+            </figure>
           </div>
           <div class="livefull">
             <figure class="shot">
@@ -860,10 +896,10 @@
               <a href="https://youtu.be/IS2ov_a7T_M" target="_blank" rel="noopener">youtu.be/IS2ov_a7T_M</a>
             </article>
             <article class="appear">
-              <span class="tag">YouTube · 1:10:39</span>
-              <h3>BQool Repricer Review with Jimmy</h3>
-              <p>Deep dive covering AI and Conditional Repricing, setup, strategies, and features.</p>
-              <a href="https://www.youtube.com/watch?v=iJS1a1rzc2k" target="_blank" rel="noopener">Watch on YouTube</a>
+              <span class="tag">AskJimmySmith · 1:10:39</span>
+              <h3>BQool Repricer Review and Overview</h3>
+              <p>AskJimmySmith channel interview with Samuel covering AI and Conditional Repricing, setup, strategies, and features.</p>
+              <a href="https://www.youtube.com/watch?v=iJS1a1rzc2k" target="_blank" rel="noopener">Watch on AskJimmySmith</a>
             </article>
             <article class="appear">
               <span class="tag">Webinar · 25:23</span>
@@ -872,9 +908,10 @@
               <a href="https://www.youtube.com/watch?v=EkMepHw2GuU" target="_blank" rel="noopener">Watch on YouTube</a>
             </article>
             <article class="appear">
-              <span class="tag">Playlist</span>
+              <span class="tag">Playlist · May 2024</span>
               <h3>Repricing 101 with Samuel</h3>
-              <p>BQool YouTube playlist of repricing lessons from the Repricing Central series.</p>
+              <p>Playlist introduction hosted by Samuel, plus the full Repricing 101 with Samuel playlist on BQool YouTube.</p>
+              <a href="https://www.youtube.com/watch?v=7FYNh3JpXOo" target="_blank" rel="noopener">Watch the playlist introduction</a>
               <a href="https://www.youtube.com/watch?v=zuyBGieuj_E&amp;list=PLibOqLXSJ8JNH9Noe0Cw_1O2IeQs7pKYU" target="_blank" rel="noopener">Open the playlist</a>
             </article>
             <article class="appear">
